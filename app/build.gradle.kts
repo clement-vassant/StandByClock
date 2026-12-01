@@ -25,7 +25,13 @@ val releaseKeystorePath: String? = System.getenv("RELEASE_KEYSTORE_PATH")
 
 android {
     namespace = "fr.clementvassant.standbyclock"
-    compileSdk = 37
+    // Compose 1.13 (BOM 2026.11) exige de compiler contre l'API 37.1 au moins : niveau mineur explicite.
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "fr.clementvassant.standbyclock"
@@ -82,7 +88,7 @@ android {
     }
     lint {
         // Les avertissements importants font échouer la CI ; les avertissements de mise à jour de dépendances
-        // sont suivis par Dependabot et ne bloquent pas. OldTargetApi réclame la dernière API (37, celle de
+        // sont suivis par Dependabot et ne bloquent pas. OldTargetApi réclame la dernière API (37.1, celle de
         // compileSdk) : on vise volontairement 36 tant que l'exemption d'orientation sur grand écran est
         // nécessaire (voir AndroidManifest.xml et TargetSdkTest).
         warningsAsErrors = true

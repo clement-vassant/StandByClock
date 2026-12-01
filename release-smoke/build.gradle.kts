@@ -7,7 +7,13 @@ plugins {
 
 android {
     namespace = "fr.clementvassant.standbyclock.smoke"
-    compileSdk = 37
+    // Même API de compilation que :app (37.1, exigée par Compose 1.13).
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         minSdk = 29
