@@ -3,7 +3,7 @@
 
 [versions]
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # detekt 1.23 est compilé avec Kotlin 2.0.21 : il doit tourner avec cette version, pas celle du projet.
 detektKotlin = "2.0.21"
 ktlintPlugin = "14.2.0"
