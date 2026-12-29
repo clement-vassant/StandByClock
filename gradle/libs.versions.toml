@@ -10,7 +10,7 @@ ktlintPlugin = "15.0.1"
 # Version du moteur ktlint, la même que celle visée par les règles Compose (io.nlopez.compose.rules:ktlint).
 ktlint = "1.8.0"
 detekt = "1.23.8"
-roborazzi = "1.81.0"
+roborazzi = "1.84.0"
 composeRules = "0.7.0"
 composeBom = "2026.12.00"
 coreKtx = "1.19.1"
